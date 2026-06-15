@@ -1,0 +1,835 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище MebelOrgModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Category_tovar">
+          <Key>
+            <PropertyRef Name="Id_cotegory" />
+          </Key>
+          <Property Name="Id_cotegory" Type="int" Nullable="false" />
+          <Property Name="Name_category" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="City">
+          <Key>
+            <PropertyRef Name="Id_city" />
+          </Key>
+          <Property Name="Id_city" Type="int" Nullable="false" />
+          <Property Name="name_city" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="ed_izmereniya">
+          <Key>
+            <PropertyRef Name="Id_izmereniya" />
+          </Key>
+          <Property Name="Id_izmereniya" Type="int" Nullable="false" />
+          <Property Name="name_izmereniya" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Postavshik">
+          <Key>
+            <PropertyRef Name="Id_postavshik" />
+          </Key>
+          <Property Name="Id_postavshik" Type="int" Nullable="false" />
+          <Property Name="Name_postavshik" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Proizvoditel">
+          <Key>
+            <PropertyRef Name="Id_proiz" />
+          </Key>
+          <Property Name="Id_proiz" Type="int" Nullable="false" />
+          <Property Name="Name_proizv" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Pynkt_vidachi">
+          <Key>
+            <PropertyRef Name="Id_pynkt" />
+          </Key>
+          <Property Name="Id_pynkt" Type="int" Nullable="false" />
+          <Property Name="indexs" Type="int" />
+          <Property Name="id_street" Type="int" />
+          <Property Name="number_street" Type="int" />
+        </EntityType>
+        <EntityType Name="role">
+          <Key>
+            <PropertyRef Name="Id_role" />
+          </Key>
+          <Property Name="Id_role" Type="int" Nullable="false" />
+          <Property Name="name_role" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="sostav_zakaza">
+          <Key>
+            <PropertyRef Name="Id_sostav_zakaza" />
+          </Key>
+          <Property Name="Id_sostav_zakaza" Type="int" Nullable="false" />
+          <Property Name="id_zakaz" Type="int" />
+          <Property Name="id_tovar" Type="int" />
+          <Property Name="kolvo" Type="int" />
+        </EntityType>
+        <EntityType Name="Status">
+          <Key>
+            <PropertyRef Name="Id_status" />
+          </Key>
+          <Property Name="Id_status" Type="int" Nullable="false" />
+          <Property Name="name_status" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Street">
+          <Key>
+            <PropertyRef Name="Id_street" />
+          </Key>
+          <Property Name="Id_street" Type="int" Nullable="false" />
+          <Property Name="Id_city" Type="int" />
+          <Property Name="name_street" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Tovar">
+          <Key>
+            <PropertyRef Name="Id_tovar" />
+          </Key>
+          <Property Name="Id_tovar" Type="int" Nullable="false" />
+          <Property Name="articul" Type="nvarchar" MaxLength="50" />
+          <Property Name="name_tovar" Type="nvarchar(max)" />
+          <Property Name="Id_izmereniya" Type="int" />
+          <Property Name="price" Type="decimal" Precision="8" Scale="2" />
+          <Property Name="Id_postavshik" Type="int" />
+          <Property Name="Id_proiz" Type="int" />
+          <Property Name="Id_category" Type="int" />
+          <Property Name="Sale" Type="int" />
+          <Property Name="kolvo" Type="int" />
+          <Property Name="opisanie" Type="nvarchar(max)" />
+          <Property Name="Photo" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="User">
+          <Key>
+            <PropertyRef Name="id_user" />
+          </Key>
+          <Property Name="id_user" Type="int" Nullable="false" />
+          <Property Name="id_role" Type="int" />
+          <Property Name="FIO" Type="nvarchar" MaxLength="100" />
+          <Property Name="login" Type="nvarchar" MaxLength="100" />
+          <Property Name="password" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Zakaz">
+          <Key>
+            <PropertyRef Name="Id_zakaza" />
+          </Key>
+          <Property Name="Id_zakaza" Type="int" Nullable="false" />
+          <Property Name="date_zakaza" Type="date" />
+          <Property Name="date_dostavka" Type="date" />
+          <Property Name="id_pynkt" Type="int" />
+          <Property Name="id_user" Type="int" />
+          <Property Name="code" Type="int" />
+          <Property Name="Id_status" Type="int" />
+        </EntityType>
+        <Association Name="FK_Pynkt_vidachi_Street">
+          <End Role="Street" Type="Self.Street" Multiplicity="0..1" />
+          <End Role="Pynkt_vidachi" Type="Self.Pynkt_vidachi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Street">
+              <PropertyRef Name="Id_street" />
+            </Principal>
+            <Dependent Role="Pynkt_vidachi">
+              <PropertyRef Name="id_street" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_sostav_zakaza_Tovar">
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="0..1" />
+          <End Role="sostav_zakaza" Type="Self.sostav_zakaza" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tovar">
+              <PropertyRef Name="Id_tovar" />
+            </Principal>
+            <Dependent Role="sostav_zakaza">
+              <PropertyRef Name="id_tovar" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_sostav_zakaza_Zakaz">
+          <End Role="Zakaz" Type="Self.Zakaz" Multiplicity="0..1" />
+          <End Role="sostav_zakaza" Type="Self.sostav_zakaza" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Zakaz">
+              <PropertyRef Name="Id_zakaza" />
+            </Principal>
+            <Dependent Role="sostav_zakaza">
+              <PropertyRef Name="id_zakaz" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Street_City">
+          <End Role="City" Type="Self.City" Multiplicity="0..1" />
+          <End Role="Street" Type="Self.Street" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="City">
+              <PropertyRef Name="Id_city" />
+            </Principal>
+            <Dependent Role="Street">
+              <PropertyRef Name="Id_city" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tovar_Category_tovar">
+          <End Role="Category_tovar" Type="Self.Category_tovar" Multiplicity="0..1" />
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Category_tovar">
+              <PropertyRef Name="Id_cotegory" />
+            </Principal>
+            <Dependent Role="Tovar">
+              <PropertyRef Name="Id_category" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tovar_ed_izmereniya">
+          <End Role="ed_izmereniya" Type="Self.ed_izmereniya" Multiplicity="0..1" />
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ed_izmereniya">
+              <PropertyRef Name="Id_izmereniya" />
+            </Principal>
+            <Dependent Role="Tovar">
+              <PropertyRef Name="Id_izmereniya" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tovar_Postavshik">
+          <End Role="Postavshik" Type="Self.Postavshik" Multiplicity="0..1" />
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Postavshik">
+              <PropertyRef Name="Id_postavshik" />
+            </Principal>
+            <Dependent Role="Tovar">
+              <PropertyRef Name="Id_postavshik" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tovar_Proizvoditel">
+          <End Role="Proizvoditel" Type="Self.Proizvoditel" Multiplicity="0..1" />
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Proizvoditel">
+              <PropertyRef Name="Id_proiz" />
+            </Principal>
+            <Dependent Role="Tovar">
+              <PropertyRef Name="Id_proiz" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_User_role">
+          <End Role="role" Type="Self.role" Multiplicity="0..1" />
+          <End Role="User" Type="Self.User" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="role">
+              <PropertyRef Name="Id_role" />
+            </Principal>
+            <Dependent Role="User">
+              <PropertyRef Name="id_role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakaz_Pynkt_vidachi">
+          <End Role="Pynkt_vidachi" Type="Self.Pynkt_vidachi" Multiplicity="0..1" />
+          <End Role="Zakaz" Type="Self.Zakaz" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pynkt_vidachi">
+              <PropertyRef Name="Id_pynkt" />
+            </Principal>
+            <Dependent Role="Zakaz">
+              <PropertyRef Name="id_pynkt" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakaz_Status">
+          <End Role="Status" Type="Self.Status" Multiplicity="0..1" />
+          <End Role="Zakaz" Type="Self.Zakaz" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Status">
+              <PropertyRef Name="Id_status" />
+            </Principal>
+            <Dependent Role="Zakaz">
+              <PropertyRef Name="Id_status" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakaz_User">
+          <End Role="User" Type="Self.User" Multiplicity="0..1" />
+          <End Role="Zakaz" Type="Self.Zakaz" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="id_user" />
+            </Principal>
+            <Dependent Role="Zakaz">
+              <PropertyRef Name="id_user" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище MebelOrgModelContainer">
+          <EntitySet Name="Category_tovar" EntityType="Self.Category_tovar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="City" EntityType="Self.City" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ed_izmereniya" EntityType="Self.ed_izmereniya" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Postavshik" EntityType="Self.Postavshik" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Proizvoditel" EntityType="Self.Proizvoditel" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Pynkt_vidachi" EntityType="Self.Pynkt_vidachi" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="role" EntityType="Self.role" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sostav_zakaza" EntityType="Self.sostav_zakaza" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Status" EntityType="Self.Status" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Street" EntityType="Self.Street" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tovar" EntityType="Self.Tovar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="User" EntityType="Self.User" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Zakaz" EntityType="Self.Zakaz" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Pynkt_vidachi_Street" Association="Self.FK_Pynkt_vidachi_Street">
+            <End Role="Street" EntitySet="Street" />
+            <End Role="Pynkt_vidachi" EntitySet="Pynkt_vidachi" />
+          </AssociationSet>
+          <AssociationSet Name="FK_sostav_zakaza_Tovar" Association="Self.FK_sostav_zakaza_Tovar">
+            <End Role="Tovar" EntitySet="Tovar" />
+            <End Role="sostav_zakaza" EntitySet="sostav_zakaza" />
+          </AssociationSet>
+          <AssociationSet Name="FK_sostav_zakaza_Zakaz" Association="Self.FK_sostav_zakaza_Zakaz">
+            <End Role="Zakaz" EntitySet="Zakaz" />
+            <End Role="sostav_zakaza" EntitySet="sostav_zakaza" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Street_City" Association="Self.FK_Street_City">
+            <End Role="City" EntitySet="City" />
+            <End Role="Street" EntitySet="Street" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovar_Category_tovar" Association="Self.FK_Tovar_Category_tovar">
+            <End Role="Category_tovar" EntitySet="Category_tovar" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovar_ed_izmereniya" Association="Self.FK_Tovar_ed_izmereniya">
+            <End Role="ed_izmereniya" EntitySet="ed_izmereniya" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovar_Postavshik" Association="Self.FK_Tovar_Postavshik">
+            <End Role="Postavshik" EntitySet="Postavshik" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovar_Proizvoditel" Association="Self.FK_Tovar_Proizvoditel">
+            <End Role="Proizvoditel" EntitySet="Proizvoditel" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_User_role" Association="Self.FK_User_role">
+            <End Role="role" EntitySet="role" />
+            <End Role="User" EntitySet="User" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakaz_Pynkt_vidachi" Association="Self.FK_Zakaz_Pynkt_vidachi">
+            <End Role="Pynkt_vidachi" EntitySet="Pynkt_vidachi" />
+            <End Role="Zakaz" EntitySet="Zakaz" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakaz_Status" Association="Self.FK_Zakaz_Status">
+            <End Role="Status" EntitySet="Status" />
+            <End Role="Zakaz" EntitySet="Zakaz" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakaz_User" Association="Self.FK_Zakaz_User">
+            <End Role="User" EntitySet="User" />
+            <End Role="Zakaz" EntitySet="Zakaz" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="MebelOrgModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Category_tovar">
+          <Key>
+            <PropertyRef Name="Id_cotegory" />
+          </Key>
+          <Property Name="Id_cotegory" Type="Int32" Nullable="false" />
+          <Property Name="Name_category" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Tovar" Relationship="Self.FK_Tovar_Category_tovar" FromRole="Category_tovar" ToRole="Tovar" />
+        </EntityType>
+        <EntityType Name="City">
+          <Key>
+            <PropertyRef Name="Id_city" />
+          </Key>
+          <Property Name="Id_city" Type="Int32" Nullable="false" />
+          <Property Name="name_city" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Street" Relationship="Self.FK_Street_City" FromRole="City" ToRole="Street" />
+        </EntityType>
+        <EntityType Name="ed_izmereniya">
+          <Key>
+            <PropertyRef Name="Id_izmereniya" />
+          </Key>
+          <Property Name="Id_izmereniya" Type="Int32" Nullable="false" />
+          <Property Name="name_izmereniya" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Tovar" Relationship="Self.FK_Tovar_ed_izmereniya" FromRole="ed_izmereniya" ToRole="Tovar" />
+        </EntityType>
+        <EntityType Name="Postavshik">
+          <Key>
+            <PropertyRef Name="Id_postavshik" />
+          </Key>
+          <Property Name="Id_postavshik" Type="Int32" Nullable="false" />
+          <Property Name="Name_postavshik" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Tovar" Relationship="Self.FK_Tovar_Postavshik" FromRole="Postavshik" ToRole="Tovar" />
+        </EntityType>
+        <EntityType Name="Proizvoditel">
+          <Key>
+            <PropertyRef Name="Id_proiz" />
+          </Key>
+          <Property Name="Id_proiz" Type="Int32" Nullable="false" />
+          <Property Name="Name_proizv" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Tovar" Relationship="Self.FK_Tovar_Proizvoditel" FromRole="Proizvoditel" ToRole="Tovar" />
+        </EntityType>
+        <EntityType Name="Pynkt_vidachi">
+          <Key>
+            <PropertyRef Name="Id_pynkt" />
+          </Key>
+          <Property Name="Id_pynkt" Type="Int32" Nullable="false" />
+          <Property Name="indexs" Type="Int32" />
+          <Property Name="id_street" Type="Int32" />
+          <Property Name="number_street" Type="Int32" />
+          <NavigationProperty Name="Street" Relationship="Self.FK_Pynkt_vidachi_Street" FromRole="Pynkt_vidachi" ToRole="Street" />
+          <NavigationProperty Name="Zakaz" Relationship="Self.FK_Zakaz_Pynkt_vidachi" FromRole="Pynkt_vidachi" ToRole="Zakaz" />
+        </EntityType>
+        <EntityType Name="role">
+          <Key>
+            <PropertyRef Name="Id_role" />
+          </Key>
+          <Property Name="Id_role" Type="Int32" Nullable="false" />
+          <Property Name="name_role" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="User" Relationship="Self.FK_User_role" FromRole="role" ToRole="User" />
+        </EntityType>
+        <EntityType Name="sostav_zakaza">
+          <Key>
+            <PropertyRef Name="Id_sostav_zakaza" />
+          </Key>
+          <Property Name="Id_sostav_zakaza" Type="Int32" Nullable="false" />
+          <Property Name="id_zakaz" Type="Int32" />
+          <Property Name="id_tovar" Type="Int32" />
+          <Property Name="kolvo" Type="Int32" />
+          <NavigationProperty Name="Tovar" Relationship="Self.FK_sostav_zakaza_Tovar" FromRole="sostav_zakaza" ToRole="Tovar" />
+          <NavigationProperty Name="Zakaz" Relationship="Self.FK_sostav_zakaza_Zakaz" FromRole="sostav_zakaza" ToRole="Zakaz" />
+        </EntityType>
+        <EntityType Name="Status">
+          <Key>
+            <PropertyRef Name="Id_status" />
+          </Key>
+          <Property Name="Id_status" Type="Int32" Nullable="false" />
+          <Property Name="name_status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Zakaz" Relationship="Self.FK_Zakaz_Status" FromRole="Status" ToRole="Zakaz" />
+        </EntityType>
+        <EntityType Name="Street">
+          <Key>
+            <PropertyRef Name="Id_street" />
+          </Key>
+          <Property Name="Id_street" Type="Int32" Nullable="false" />
+          <Property Name="Id_city" Type="Int32" />
+          <Property Name="name_street" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="City" Relationship="Self.FK_Street_City" FromRole="Street" ToRole="City" />
+          <NavigationProperty Name="Pynkt_vidachi" Relationship="Self.FK_Pynkt_vidachi_Street" FromRole="Street" ToRole="Pynkt_vidachi" />
+        </EntityType>
+        <EntityType Name="Tovar">
+          <Key>
+            <PropertyRef Name="Id_tovar" />
+          </Key>
+          <Property Name="Id_tovar" Type="Int32" Nullable="false" />
+          <Property Name="articul" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="name_tovar" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Id_izmereniya" Type="Int32" />
+          <Property Name="price" Type="Decimal" Precision="8" Scale="2" />
+          <Property Name="Id_postavshik" Type="Int32" />
+          <Property Name="Id_proiz" Type="Int32" />
+          <Property Name="Id_category" Type="Int32" />
+          <Property Name="Sale" Type="Int32" />
+          <Property Name="kolvo" Type="Int32" />
+          <Property Name="opisanie" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Photo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Category_tovar" Relationship="Self.FK_Tovar_Category_tovar" FromRole="Tovar" ToRole="Category_tovar" />
+          <NavigationProperty Name="ed_izmereniya" Relationship="Self.FK_Tovar_ed_izmereniya" FromRole="Tovar" ToRole="ed_izmereniya" />
+          <NavigationProperty Name="Postavshik" Relationship="Self.FK_Tovar_Postavshik" FromRole="Tovar" ToRole="Postavshik" />
+          <NavigationProperty Name="Proizvoditel" Relationship="Self.FK_Tovar_Proizvoditel" FromRole="Tovar" ToRole="Proizvoditel" />
+          <NavigationProperty Name="sostav_zakaza" Relationship="Self.FK_sostav_zakaza_Tovar" FromRole="Tovar" ToRole="sostav_zakaza" />
+        </EntityType>
+        <EntityType Name="User">
+          <Key>
+            <PropertyRef Name="id_user" />
+          </Key>
+          <Property Name="id_user" Type="Int32" Nullable="false" />
+          <Property Name="id_role" Type="Int32" />
+          <Property Name="FIO" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="login" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="password" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="role" Relationship="Self.FK_User_role" FromRole="User" ToRole="role" />
+          <NavigationProperty Name="Zakaz" Relationship="Self.FK_Zakaz_User" FromRole="User" ToRole="Zakaz" />
+        </EntityType>
+        <EntityType Name="Zakaz">
+          <Key>
+            <PropertyRef Name="Id_zakaza" />
+          </Key>
+          <Property Name="Id_zakaza" Type="Int32" Nullable="false" />
+          <Property Name="date_zakaza" Type="DateTime" Precision="0" />
+          <Property Name="date_dostavka" Type="DateTime" Precision="0" />
+          <Property Name="id_pynkt" Type="Int32" />
+          <Property Name="id_user" Type="Int32" />
+          <Property Name="code" Type="Int32" />
+          <Property Name="Id_status" Type="Int32" />
+          <NavigationProperty Name="Pynkt_vidachi" Relationship="Self.FK_Zakaz_Pynkt_vidachi" FromRole="Zakaz" ToRole="Pynkt_vidachi" />
+          <NavigationProperty Name="sostav_zakaza" Relationship="Self.FK_sostav_zakaza_Zakaz" FromRole="Zakaz" ToRole="sostav_zakaza" />
+          <NavigationProperty Name="Status" Relationship="Self.FK_Zakaz_Status" FromRole="Zakaz" ToRole="Status" />
+          <NavigationProperty Name="User" Relationship="Self.FK_Zakaz_User" FromRole="Zakaz" ToRole="User" />
+        </EntityType>
+        <Association Name="FK_Tovar_Category_tovar">
+          <End Role="Category_tovar" Type="Self.Category_tovar" Multiplicity="0..1" />
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Category_tovar">
+              <PropertyRef Name="Id_cotegory" />
+            </Principal>
+            <Dependent Role="Tovar">
+              <PropertyRef Name="Id_category" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Street_City">
+          <End Role="City" Type="Self.City" Multiplicity="0..1" />
+          <End Role="Street" Type="Self.Street" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="City">
+              <PropertyRef Name="Id_city" />
+            </Principal>
+            <Dependent Role="Street">
+              <PropertyRef Name="Id_city" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tovar_ed_izmereniya">
+          <End Role="ed_izmereniya" Type="Self.ed_izmereniya" Multiplicity="0..1" />
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ed_izmereniya">
+              <PropertyRef Name="Id_izmereniya" />
+            </Principal>
+            <Dependent Role="Tovar">
+              <PropertyRef Name="Id_izmereniya" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tovar_Postavshik">
+          <End Role="Postavshik" Type="Self.Postavshik" Multiplicity="0..1" />
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Postavshik">
+              <PropertyRef Name="Id_postavshik" />
+            </Principal>
+            <Dependent Role="Tovar">
+              <PropertyRef Name="Id_postavshik" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tovar_Proizvoditel">
+          <End Role="Proizvoditel" Type="Self.Proizvoditel" Multiplicity="0..1" />
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Proizvoditel">
+              <PropertyRef Name="Id_proiz" />
+            </Principal>
+            <Dependent Role="Tovar">
+              <PropertyRef Name="Id_proiz" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Pynkt_vidachi_Street">
+          <End Role="Street" Type="Self.Street" Multiplicity="0..1" />
+          <End Role="Pynkt_vidachi" Type="Self.Pynkt_vidachi" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Street">
+              <PropertyRef Name="Id_street" />
+            </Principal>
+            <Dependent Role="Pynkt_vidachi">
+              <PropertyRef Name="id_street" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakaz_Pynkt_vidachi">
+          <End Role="Pynkt_vidachi" Type="Self.Pynkt_vidachi" Multiplicity="0..1" />
+          <End Role="Zakaz" Type="Self.Zakaz" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Pynkt_vidachi">
+              <PropertyRef Name="Id_pynkt" />
+            </Principal>
+            <Dependent Role="Zakaz">
+              <PropertyRef Name="id_pynkt" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_User_role">
+          <End Role="role" Type="Self.role" Multiplicity="0..1" />
+          <End Role="User" Type="Self.User" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="role">
+              <PropertyRef Name="Id_role" />
+            </Principal>
+            <Dependent Role="User">
+              <PropertyRef Name="id_role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_sostav_zakaza_Tovar">
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="0..1" />
+          <End Role="sostav_zakaza" Type="Self.sostav_zakaza" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tovar">
+              <PropertyRef Name="Id_tovar" />
+            </Principal>
+            <Dependent Role="sostav_zakaza">
+              <PropertyRef Name="id_tovar" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_sostav_zakaza_Zakaz">
+          <End Role="Zakaz" Type="Self.Zakaz" Multiplicity="0..1" />
+          <End Role="sostav_zakaza" Type="Self.sostav_zakaza" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Zakaz">
+              <PropertyRef Name="Id_zakaza" />
+            </Principal>
+            <Dependent Role="sostav_zakaza">
+              <PropertyRef Name="id_zakaz" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakaz_Status">
+          <End Role="Status" Type="Self.Status" Multiplicity="0..1" />
+          <End Role="Zakaz" Type="Self.Zakaz" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Status">
+              <PropertyRef Name="Id_status" />
+            </Principal>
+            <Dependent Role="Zakaz">
+              <PropertyRef Name="Id_status" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakaz_User">
+          <End Role="User" Type="Self.User" Multiplicity="0..1" />
+          <End Role="Zakaz" Type="Self.Zakaz" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="id_user" />
+            </Principal>
+            <Dependent Role="Zakaz">
+              <PropertyRef Name="id_user" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="MebelOrgEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Category_tovar" EntityType="Self.Category_tovar" />
+          <EntitySet Name="City" EntityType="Self.City" />
+          <EntitySet Name="ed_izmereniya" EntityType="Self.ed_izmereniya" />
+          <EntitySet Name="Postavshik" EntityType="Self.Postavshik" />
+          <EntitySet Name="Proizvoditel" EntityType="Self.Proizvoditel" />
+          <EntitySet Name="Pynkt_vidachi" EntityType="Self.Pynkt_vidachi" />
+          <EntitySet Name="role" EntityType="Self.role" />
+          <EntitySet Name="sostav_zakaza" EntityType="Self.sostav_zakaza" />
+          <EntitySet Name="Status" EntityType="Self.Status" />
+          <EntitySet Name="Street" EntityType="Self.Street" />
+          <EntitySet Name="Tovar" EntityType="Self.Tovar" />
+          <EntitySet Name="User" EntityType="Self.User" />
+          <EntitySet Name="Zakaz" EntityType="Self.Zakaz" />
+          <AssociationSet Name="FK_Tovar_Category_tovar" Association="Self.FK_Tovar_Category_tovar">
+            <End Role="Category_tovar" EntitySet="Category_tovar" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Street_City" Association="Self.FK_Street_City">
+            <End Role="City" EntitySet="City" />
+            <End Role="Street" EntitySet="Street" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovar_ed_izmereniya" Association="Self.FK_Tovar_ed_izmereniya">
+            <End Role="ed_izmereniya" EntitySet="ed_izmereniya" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovar_Postavshik" Association="Self.FK_Tovar_Postavshik">
+            <End Role="Postavshik" EntitySet="Postavshik" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovar_Proizvoditel" Association="Self.FK_Tovar_Proizvoditel">
+            <End Role="Proizvoditel" EntitySet="Proizvoditel" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Pynkt_vidachi_Street" Association="Self.FK_Pynkt_vidachi_Street">
+            <End Role="Street" EntitySet="Street" />
+            <End Role="Pynkt_vidachi" EntitySet="Pynkt_vidachi" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakaz_Pynkt_vidachi" Association="Self.FK_Zakaz_Pynkt_vidachi">
+            <End Role="Pynkt_vidachi" EntitySet="Pynkt_vidachi" />
+            <End Role="Zakaz" EntitySet="Zakaz" />
+          </AssociationSet>
+          <AssociationSet Name="FK_User_role" Association="Self.FK_User_role">
+            <End Role="role" EntitySet="role" />
+            <End Role="User" EntitySet="User" />
+          </AssociationSet>
+          <AssociationSet Name="FK_sostav_zakaza_Tovar" Association="Self.FK_sostav_zakaza_Tovar">
+            <End Role="Tovar" EntitySet="Tovar" />
+            <End Role="sostav_zakaza" EntitySet="sostav_zakaza" />
+          </AssociationSet>
+          <AssociationSet Name="FK_sostav_zakaza_Zakaz" Association="Self.FK_sostav_zakaza_Zakaz">
+            <End Role="Zakaz" EntitySet="Zakaz" />
+            <End Role="sostav_zakaza" EntitySet="sostav_zakaza" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakaz_Status" Association="Self.FK_Zakaz_Status">
+            <End Role="Status" EntitySet="Status" />
+            <End Role="Zakaz" EntitySet="Zakaz" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakaz_User" Association="Self.FK_Zakaz_User">
+            <End Role="User" EntitySet="User" />
+            <End Role="Zakaz" EntitySet="Zakaz" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище MebelOrgModelContainer" CdmEntityContainer="MebelOrgEntities1">
+          <EntitySetMapping Name="Category_tovar">
+            <EntityTypeMapping TypeName="MebelOrgModel.Category_tovar">
+              <MappingFragment StoreEntitySet="Category_tovar">
+                <ScalarProperty Name="Id_cotegory" ColumnName="Id_cotegory" />
+                <ScalarProperty Name="Name_category" ColumnName="Name_category" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="City">
+            <EntityTypeMapping TypeName="MebelOrgModel.City">
+              <MappingFragment StoreEntitySet="City">
+                <ScalarProperty Name="Id_city" ColumnName="Id_city" />
+                <ScalarProperty Name="name_city" ColumnName="name_city" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ed_izmereniya">
+            <EntityTypeMapping TypeName="MebelOrgModel.ed_izmereniya">
+              <MappingFragment StoreEntitySet="ed_izmereniya">
+                <ScalarProperty Name="Id_izmereniya" ColumnName="Id_izmereniya" />
+                <ScalarProperty Name="name_izmereniya" ColumnName="name_izmereniya" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Postavshik">
+            <EntityTypeMapping TypeName="MebelOrgModel.Postavshik">
+              <MappingFragment StoreEntitySet="Postavshik">
+                <ScalarProperty Name="Id_postavshik" ColumnName="Id_postavshik" />
+                <ScalarProperty Name="Name_postavshik" ColumnName="Name_postavshik" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Proizvoditel">
+            <EntityTypeMapping TypeName="MebelOrgModel.Proizvoditel">
+              <MappingFragment StoreEntitySet="Proizvoditel">
+                <ScalarProperty Name="Id_proiz" ColumnName="Id_proiz" />
+                <ScalarProperty Name="Name_proizv" ColumnName="Name_proizv" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Pynkt_vidachi">
+            <EntityTypeMapping TypeName="MebelOrgModel.Pynkt_vidachi">
+              <MappingFragment StoreEntitySet="Pynkt_vidachi">
+                <ScalarProperty Name="Id_pynkt" ColumnName="Id_pynkt" />
+                <ScalarProperty Name="indexs" ColumnName="indexs" />
+                <ScalarProperty Name="id_street" ColumnName="id_street" />
+                <ScalarProperty Name="number_street" ColumnName="number_street" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="role">
+            <EntityTypeMapping TypeName="MebelOrgModel.role">
+              <MappingFragment StoreEntitySet="role">
+                <ScalarProperty Name="Id_role" ColumnName="Id_role" />
+                <ScalarProperty Name="name_role" ColumnName="name_role" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sostav_zakaza">
+            <EntityTypeMapping TypeName="MebelOrgModel.sostav_zakaza">
+              <MappingFragment StoreEntitySet="sostav_zakaza">
+                <ScalarProperty Name="Id_sostav_zakaza" ColumnName="Id_sostav_zakaza" />
+                <ScalarProperty Name="id_zakaz" ColumnName="id_zakaz" />
+                <ScalarProperty Name="id_tovar" ColumnName="id_tovar" />
+                <ScalarProperty Name="kolvo" ColumnName="kolvo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Status">
+            <EntityTypeMapping TypeName="MebelOrgModel.Status">
+              <MappingFragment StoreEntitySet="Status">
+                <ScalarProperty Name="Id_status" ColumnName="Id_status" />
+                <ScalarProperty Name="name_status" ColumnName="name_status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Street">
+            <EntityTypeMapping TypeName="MebelOrgModel.Street">
+              <MappingFragment StoreEntitySet="Street">
+                <ScalarProperty Name="Id_street" ColumnName="Id_street" />
+                <ScalarProperty Name="Id_city" ColumnName="Id_city" />
+                <ScalarProperty Name="name_street" ColumnName="name_street" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tovar">
+            <EntityTypeMapping TypeName="MebelOrgModel.Tovar">
+              <MappingFragment StoreEntitySet="Tovar">
+                <ScalarProperty Name="Id_tovar" ColumnName="Id_tovar" />
+                <ScalarProperty Name="articul" ColumnName="articul" />
+                <ScalarProperty Name="name_tovar" ColumnName="name_tovar" />
+                <ScalarProperty Name="Id_izmereniya" ColumnName="Id_izmereniya" />
+                <ScalarProperty Name="price" ColumnName="price" />
+                <ScalarProperty Name="Id_postavshik" ColumnName="Id_postavshik" />
+                <ScalarProperty Name="Id_proiz" ColumnName="Id_proiz" />
+                <ScalarProperty Name="Id_category" ColumnName="Id_category" />
+                <ScalarProperty Name="Sale" ColumnName="Sale" />
+                <ScalarProperty Name="kolvo" ColumnName="kolvo" />
+                <ScalarProperty Name="opisanie" ColumnName="opisanie" />
+                <ScalarProperty Name="Photo" ColumnName="Photo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="User">
+            <EntityTypeMapping TypeName="MebelOrgModel.User">
+              <MappingFragment StoreEntitySet="User">
+                <ScalarProperty Name="id_user" ColumnName="id_user" />
+                <ScalarProperty Name="id_role" ColumnName="id_role" />
+                <ScalarProperty Name="FIO" ColumnName="FIO" />
+                <ScalarProperty Name="login" ColumnName="login" />
+                <ScalarProperty Name="password" ColumnName="password" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Zakaz">
+            <EntityTypeMapping TypeName="MebelOrgModel.Zakaz">
+              <MappingFragment StoreEntitySet="Zakaz">
+                <ScalarProperty Name="Id_zakaza" ColumnName="Id_zakaza" />
+                <ScalarProperty Name="date_zakaza" ColumnName="date_zakaza" />
+                <ScalarProperty Name="date_dostavka" ColumnName="date_dostavka" />
+                <ScalarProperty Name="id_pynkt" ColumnName="id_pynkt" />
+                <ScalarProperty Name="id_user" ColumnName="id_user" />
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="Id_status" ColumnName="Id_status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

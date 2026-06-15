@@ -1,0 +1,31 @@
+﻿<Page x:Class="MebelOrg.Pages.AddEditOrderPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Управление заказом" Background="White">
+
+    <StackPanel Width="350" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="20">
+
+        <TextBlock Text="Статус заказа" Margin="0 10 0 5"/>
+        <ComboBox x:Name="ComboStatus" DisplayMemberPath="name_status" 
+                  SelectedValuePath="Id_status" SelectedValue="{Binding id_status}"/>
+
+        <TextBlock Text="Пункт выдачи" Margin="0 15 0 5"/>
+        <ComboBox x:Name="ComboPynkt" DisplayMemberPath="indexs" 
+                  SelectedValuePath="Id_pynkt" SelectedValue="{Binding id_pynkt}"/>
+
+        <TextBlock Text="Дата заказа" Margin="0 15 0 5"/>
+        <DatePicker SelectedDate="{Binding date_zakaza}"/>
+
+        <TextBlock Text="Дата выдачи (доставки)" Margin="0 15 0 5"/>
+        <DatePicker SelectedDate="{Binding date_dostavka}"/>
+
+        <!-- Кнопка Сохранить (Синяя) -->
+        <Button Content="Сохранить" Click="BtnSave_Click" Height="40" Margin="0 30 0 10"
+                Background="#0000FF" Foreground="White" FontWeight="Bold" BorderBrush="Transparent"/>
+
+        <!-- Кнопка Отмена (Бирюзовая) -->
+        <Button Content="Отмена" Click="BtnCancel_Click" Height="40"
+                Background="#00CED1" Foreground="White" FontWeight="Bold" BorderBrush="Transparent"/>
+
+    </StackPanel>
+</Page>

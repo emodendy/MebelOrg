@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="1325e99ac5d1457bb8a1e2dad4672870" Name="Diagram1">
+        <EntityTypeShape EntityType="MebelOrgModel.Category_tovar" Width="1.5" PointX="0.75" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MebelOrgModel.City" Width="1.5" PointX="1.5" PointY="23.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MebelOrgModel.ed_izmereniya" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="MebelOrgModel.Postavshik" Width="1.5" PointX="0.75" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="MebelOrgModel.Proizvoditel" Width="1.5" PointX="0.75" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MebelOrgModel.Pynkt_vidachi" Width="1.5" PointX="0.75" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MebelOrgModel.role" Width="1.5" PointX="1.5" PointY="29.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MebelOrgModel.sostav_zakaza" Width="1.5" PointX="5.25" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MebelOrgModel.Status" Width="1.5" PointX="0.75" PointY="16" IsExpanded="true" />
+        <EntityTypeShape EntityType="MebelOrgModel.Street" Width="1.5" PointX="1.5" PointY="20.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MebelOrgModel.Tovar" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="MebelOrgModel.User" Width="1.5" PointX="0.75" PointY="26.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MebelOrgModel.Zakaz" Width="1.5" PointX="3" PointY="15.375" IsExpanded="true" />
+        <AssociationConnector Association="MebelOrgModel.FK_Tovar_Category_tovar" ManuallyRouted="false" />
+        <AssociationConnector Association="MebelOrgModel.FK_Street_City" ManuallyRouted="false" />
+        <AssociationConnector Association="MebelOrgModel.FK_Tovar_ed_izmereniya" ManuallyRouted="false" />
+        <AssociationConnector Association="MebelOrgModel.FK_Tovar_Postavshik" ManuallyRouted="false" />
+        <AssociationConnector Association="MebelOrgModel.FK_Tovar_Proizvoditel" ManuallyRouted="false" />
+        <AssociationConnector Association="MebelOrgModel.FK_Pynkt_vidachi_Street" ManuallyRouted="false" />
+        <AssociationConnector Association="MebelOrgModel.FK_Zakaz_Pynkt_vidachi" ManuallyRouted="false" />
+        <AssociationConnector Association="MebelOrgModel.FK_User_role" ManuallyRouted="false" />
+        <AssociationConnector Association="MebelOrgModel.FK_sostav_zakaza_Tovar" ManuallyRouted="false" />
+        <AssociationConnector Association="MebelOrgModel.FK_sostav_zakaza_Zakaz" ManuallyRouted="false" />
+        <AssociationConnector Association="MebelOrgModel.FK_Zakaz_Status" ManuallyRouted="false" />
+        <AssociationConnector Association="MebelOrgModel.FK_Zakaz_User" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

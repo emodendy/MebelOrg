@@ -1,0 +1,55 @@
+﻿<Page x:Class="MebelOrg.Pages.OrderPage" Title="Заказы" Loaded="Page_Loaded" Background="White"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="5">
+            <Button Content="Назад" Click="Back_Click" Margin="0 0 10 0"/>
+            <Button x:Name="btnAddOrder" Content="Добавить заказ" Click="btnAddOrder_Click" Visibility="Collapsed"/>
+        </StackPanel>
+
+        <ListBox x:Name="LBoxOrders" Grid.Row="1" HorizontalContentAlignment="Stretch">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Black" BorderThickness="1" Margin="5" Padding="10" Background="AliceBlue">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="200"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <!-- Артикул (или ID или поле code) -->
+                                <TextBlock Text="{Binding Id_zakaza, StringFormat='Артикул заказа: {0}'}" FontWeight="Bold" FontSize="14"/>
+
+                                <!-- Статус из связанной таблицы -->
+                                <TextBlock Text="{Binding StatusName}" Margin="0 2"/>
+
+                                <!-- Адрес через наше новое свойство FullAddress -->
+                                <TextBlock Text="{Binding FullAddress}" TextWrapping="Wrap" Foreground="Gray"/>
+
+                                <!-- Дата заказа -->
+                                <TextBlock Text="{Binding date_zakaza, StringFormat='Дата заказа: {0:dd.MM.yyyy}'}" Margin="0 5 0 0"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                <!-- Дата доставки (date_dostavka) -->
+                                <TextBlock Text="{Binding date_dostavka, StringFormat='Дата доставки: {0:dd.MM.yyyy}'}" FontWeight="Bold" HorizontalAlignment="Right"/>
+
+                                <!-- Кнопки (видит только админ) -->
+                                <Button Content="Редактировать" Margin="0 10 0 5" Width="120"
+                                Loaded="AdminBtn_Loaded" Click="BtnEdit_Click"/>
+                                <Button Content="Удалить" Background="Red" Foreground="White" Width="120"
+                                Loaded="AdminBtn_Loaded" Click="BtnDelete_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Page>
